@@ -92,6 +92,19 @@ Values are `raw / 65536` (range about +/-32768, resolution about 1.5e-5). Angles
 Rotations accumulate rounding error when composed repeatedly: call `renormalize()` periodically.
 Accuracy is bounded by `embedded-trig-fixed` (about 2e-5 for sin/cos, about 1e-5 for atan2).
 
+## 3D conventions
+
+- `Vec3` uses `(x, y, z)` components; `Rot3` stores quaternions as `(w, x, y, z)`.
+- Euler angles use the aerospace ZYX convention: roll about X, pitch about Y, then yaw about Z.
+- `Pose3` maps points from its local/body frame to its parent/world frame. Composition `a.compose(&b)`
+  applies `b` first, then `a`.
+- `Twist3` velocities are expressed in the body frame. `Pose3::integrate` takes `dt` in seconds;
+  choose consistent units for linear velocity and translation (for example, m/s and m).
+- Angles and angular velocities are in radians and radians/second. `Rot3::from_axis_angle`
+  requires a unit-length axis.
+- Rotations are expected to be unit quaternions. Re-normalize periodically after repeated
+  composition or integration to limit fixed-point drift.
+
 ## License
 
 Licensed under either of
