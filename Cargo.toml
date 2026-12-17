@@ -1,0 +1,28 @@
+[package]
+name = "embedded-lie-fixed"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+authors = ["Jorge Andre Castro"]
+description = "SO(2)/SE(2)/SO(3)/SE(3) rigid-body transforms in Q16.16 fixed-point for no_std robots and drones, no FPU needed"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/jorgeandrecastro/embedded-lie-fixed"
+homepage = "https://github.com/jorgeandrecastro/embedded-lie-fixed"
+documentation = "https://docs.rs/embedded-lie-fixed"
+readme = "README.md"
+keywords = ["robotics", "se3", "quaternion", "fixed-point", "no_std"]
+categories = ["embedded", "no-std", "mathematics", "science::robotics"]
+
+[dependencies]
+embedded-trig-fixed = "0.2"
+
+[features]
+default = ["se2", "se3"]
+# SO(2): `Vec2` and `Rot2`.
+so2 = []
+# SE(2): `Pose2` and `Twist2` (implies `so2`).
+se2 = ["so2"]
+# SO(3): `Vec3` and `Rot3` (unit quaternion).
+so3 = []
+# SE(3): `Pose3` and `Twist3` (implies `so3`).
+se3 = ["so3"]

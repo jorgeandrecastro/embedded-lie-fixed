@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: thumbv6m-none-eabi
+      - run: cargo test --no-default-features --features so2
+      - run: cargo test --no-default-features --features so3
+      - run: cargo test --all-features
+      - run: cargo build --no-default-features --features so2 --target thumbv6m-none-eabi
+      - run: cargo build --no-default-features --features so3 --target thumbv6m-none-eabi
+      - run: cargo build --all-features --target thumbv6m-none-eabi
+      - run: cargo clippy --all-features -- -D warnings
+      - run: cargo clippy --no-default-features --features so2 -- -D warnings
+      - run: cargo clippy --no-default-features --features so3 -- -D warnings
