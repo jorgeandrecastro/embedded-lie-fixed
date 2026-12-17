@@ -54,7 +54,10 @@ fn bc(x: Fixed, th: Fixed) -> (Fixed, Fixed) {
 
 impl Pose3 {
     pub fn identity() -> Self {
-        Self { rot: Rot3::identity(), t: Vec3::zero() }
+        Self {
+            rot: Rot3::identity(),
+            t: Vec3::zero(),
+        }
     }
 
     pub fn new(rot: Rot3, t: Vec3) -> Self {
@@ -71,7 +74,10 @@ impl Pose3 {
 
     pub fn inverse(&self) -> Pose3 {
         let r = self.rot.inverse();
-        Pose3 { rot: r, t: -r.rotate(self.t) }
+        Pose3 {
+            rot: r,
+            t: -r.rotate(self.t),
+        }
     }
 
     /// Relative pose `self^-1 * other`.
@@ -130,7 +136,10 @@ impl Pose3 {
 
     /// Re-projects the rotation onto the unit quaternion sphere.
     pub fn renormalize(&self) -> Pose3 {
-        Pose3 { rot: self.rot.renormalize(), t: self.t }
+        Pose3 {
+            rot: self.rot.renormalize(),
+            t: self.t,
+        }
     }
 }
 
@@ -162,7 +171,10 @@ mod tests {
 
     #[test]
     fn inverse_is_identity() {
-        let p = Pose3::new(Rot3::from_euler(r(20_000), r(-10_000), r(30_000)), v3(3 * 65_536, -65_536, 2 * 65_536));
+        let p = Pose3::new(
+            Rot3::from_euler(r(20_000), r(-10_000), r(30_000)),
+            v3(3 * 65_536, -65_536, 2 * 65_536),
+        );
         let q = p.compose(&p.inverse());
         assert!(near(q.t.x, r(0), 400) && near(q.t.y, r(0), 400) && near(q.t.z, r(0), 400));
         assert!(near(q.rot.w, Fixed::ONE, 150));
@@ -170,7 +182,10 @@ mod tests {
 
     #[test]
     fn transform_point_roundtrip() {
-        let p = Pose3::new(Rot3::from_euler(r(10_000), r(20_000), frac_pi_2()), v3(65_536, 2 * 65_536, 3 * 65_536));
+        let p = Pose3::new(
+            Rot3::from_euler(r(10_000), r(20_000), frac_pi_2()),
+            v3(65_536, 2 * 65_536, 3 * 65_536),
+        );
         let v = v3(4 * 65_536, -65_536, 32_768);
         let back = p.inverse_transform_point(p.transform_point(v));
         assert!(near(back.x, v.x, 400) && near(back.y, v.y, 400) && near(back.z, v.z, 400));
@@ -181,8 +196,16 @@ mod tests {
         for w in [v3(5_000, -3_000, 8_000), v3(40_000, -30_000, 60_000)] {
             let tw = Twist3::new(v3(65_536, 20_000, -30_000), w);
             let back = Pose3::exp(&tw).log();
-            assert!(near(back.v.x, tw.v.x, 1_500) && near(back.v.y, tw.v.y, 1_500) && near(back.v.z, tw.v.z, 1_500));
-            assert!(near(back.w.x, tw.w.x, 600) && near(back.w.y, tw.w.y, 600) && near(back.w.z, tw.w.z, 600));
+            assert!(
+                near(back.v.x, tw.v.x, 1_500)
+                    && near(back.v.y, tw.v.y, 1_500)
+                    && near(back.v.z, tw.v.z, 1_500)
+            );
+            assert!(
+                near(back.w.x, tw.w.x, 600)
+                    && near(back.w.y, tw.w.y, 600)
+                    && near(back.w.z, tw.w.z, 600)
+            );
         }
     }
 
@@ -190,6 +213,8 @@ mod tests {
     fn integrate_straight_line() {
         let tw = Twist3::new(v3(2 * 65_536, 0, 0), Vec3::zero());
         let p = Pose3::identity().integrate(&tw, Fixed::from_int(3));
-        assert!(near(p.t.x, Fixed::from_int(6), 20) && near(p.t.y, r(0), 20) && near(p.t.z, r(0), 20));
+        assert!(
+            near(p.t.x, Fixed::from_int(6), 20) && near(p.t.y, r(0), 20) && near(p.t.z, r(0), 20)
+        );
     }
 }

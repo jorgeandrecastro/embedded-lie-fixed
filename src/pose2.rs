@@ -25,7 +25,13 @@ impl Twist2 {
 
 impl fmt::Debug for Twist2 {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Twist2(raw {}, {}, {})", self.vx.to_raw(), self.vy.to_raw(), self.w.to_raw())
+        write!(
+            f,
+            "Twist2(raw {}, {}, {})",
+            self.vx.to_raw(),
+            self.vy.to_raw(),
+            self.w.to_raw()
+        )
     }
 }
 
@@ -38,11 +44,17 @@ pub struct Pose2 {
 
 impl Pose2 {
     pub fn identity() -> Self {
-        Self { rot: Rot2::identity(), t: Vec2::zero() }
+        Self {
+            rot: Rot2::identity(),
+            t: Vec2::zero(),
+        }
     }
 
     pub fn new(x: Fixed, y: Fixed, theta: Fixed) -> Self {
-        Self { rot: Rot2::from_angle(theta), t: Vec2::new(x, y) }
+        Self {
+            rot: Rot2::from_angle(theta),
+            t: Vec2::new(x, y),
+        }
     }
 
     pub fn x(&self) -> Fixed {
@@ -65,7 +77,10 @@ impl Pose2 {
 
     pub fn inverse(&self) -> Pose2 {
         let r = self.rot.inverse();
-        Pose2 { rot: r, t: -r.rotate(self.t) }
+        Pose2 {
+            rot: r,
+            t: -r.rotate(self.t),
+        }
     }
 
     /// Relative pose `self^-1 * other`.
@@ -110,7 +125,10 @@ impl Pose2 {
 
     /// Re-projects the rotation onto the unit circle.
     pub fn renormalize(&self) -> Pose2 {
-        Pose2 { rot: self.rot.renormalize(), t: self.t }
+        Pose2 {
+            rot: self.rot.renormalize(),
+            t: self.t,
+        }
     }
 }
 
@@ -170,6 +188,10 @@ mod tests {
 
     #[test]
     fn wrap_angle_works() {
-        assert!(near(wrap_angle(pi() + Fixed::from_raw(1_000)), Fixed::from_raw(1_000) - pi(), 5));
+        assert!(near(
+            wrap_angle(pi() + Fixed::from_raw(1_000)),
+            Fixed::from_raw(1_000) - pi(),
+            5
+        ));
     }
 }

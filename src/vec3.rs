@@ -41,7 +41,9 @@ impl Vec3 {
             let a = v.to_raw().unsigned_abs() as u64;
             a * a
         };
-        let n = sq(self.x).saturating_add(sq(self.y)).saturating_add(sq(self.z));
+        let n = sq(self.x)
+            .saturating_add(sq(self.y))
+            .saturating_add(sq(self.z));
         let r = isqrt(n).min(i32::MAX as u64);
         Fixed::from_raw(r as i32)
     }
@@ -67,11 +69,19 @@ impl Neg for Vec3 {
 }
 impl PartialEq for Vec3 {
     fn eq(&self, o: &Self) -> bool {
-        self.x.to_raw() == o.x.to_raw() && self.y.to_raw() == o.y.to_raw() && self.z.to_raw() == o.z.to_raw()
+        self.x.to_raw() == o.x.to_raw()
+            && self.y.to_raw() == o.y.to_raw()
+            && self.z.to_raw() == o.z.to_raw()
     }
 }
 impl fmt::Debug for Vec3 {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Vec3(raw {}, {}, {})", self.x.to_raw(), self.y.to_raw(), self.z.to_raw())
+        write!(
+            f,
+            "Vec3(raw {}, {}, {})",
+            self.x.to_raw(),
+            self.y.to_raw(),
+            self.z.to_raw()
+        )
     }
 }

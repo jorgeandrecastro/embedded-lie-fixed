@@ -1,7 +1,7 @@
 use core::fmt;
 use embedded_trig_fixed::{atan2, sin_cos, Fixed};
 
-use crate::util::{zero, wrap_angle};
+use crate::util::{wrap_angle, zero};
 use crate::vec2::Vec2;
 
 /// SO(2) rotation stored as `(cos, sin)` in Q16.16.
@@ -13,7 +13,10 @@ pub struct Rot2 {
 
 impl Rot2 {
     pub fn identity() -> Self {
-        Self { c: Fixed::ONE, s: zero() }
+        Self {
+            c: Fixed::ONE,
+            s: zero(),
+        }
     }
 
     /// Builds a rotation from an angle in radians.
@@ -36,7 +39,10 @@ impl Rot2 {
     }
 
     pub fn inverse(&self) -> Rot2 {
-        Rot2 { c: self.c, s: -self.s }
+        Rot2 {
+            c: self.c,
+            s: -self.s,
+        }
     }
 
     /// Rotates a vector.
@@ -49,7 +55,10 @@ impl Rot2 {
     pub fn renormalize(&self) -> Rot2 {
         let n2 = self.c * self.c + self.s * self.s;
         let k = Fixed::from_raw((3 * 65_536 - n2.to_raw()) / 2);
-        Rot2 { c: self.c * k, s: self.s * k }
+        Rot2 {
+            c: self.c * k,
+            s: self.s * k,
+        }
     }
 
     /// Exponential map (angle -> rotation).
@@ -70,7 +79,12 @@ impl PartialEq for Rot2 {
 }
 impl fmt::Debug for Rot2 {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Rot2(cos raw {}, sin raw {})", self.c.to_raw(), self.s.to_raw())
+        write!(
+            f,
+            "Rot2(cos raw {}, sin raw {})",
+            self.c.to_raw(),
+            self.s.to_raw()
+        )
     }
 }
 

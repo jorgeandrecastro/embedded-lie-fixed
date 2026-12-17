@@ -45,14 +45,14 @@ pub use embedded_trig_fixed::Fixed;
 pub use pose2::{Pose2, Twist2};
 #[cfg(feature = "se3")]
 pub use pose3::{Pose3, Twist3};
-#[cfg(feature = "so3")]
-pub use rot3::Rot3;
-#[cfg(feature = "so3")]
-pub use vec3::Vec3;
 #[cfg(feature = "so2")]
 pub use rot2::Rot2;
+#[cfg(feature = "so3")]
+pub use rot3::Rot3;
 #[cfg(feature = "se2")]
 pub use util::LieError;
 pub use util::{frac_pi_2, pi, tau, wrap_angle, FRAC_PI_2_RAW, PI_RAW, TAU_RAW};
 #[cfg(feature = "so2")]
 pub use vec2::Vec2;
+#[cfg(feature = "so3")]
+pub use vec3::Vec3;

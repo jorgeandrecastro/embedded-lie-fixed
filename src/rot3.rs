@@ -20,14 +20,24 @@ fn dbl(a: Fixed) -> Fixed {
 
 impl Rot3 {
     pub fn identity() -> Self {
-        Self { w: Fixed::ONE, x: zero(), y: zero(), z: zero() }
+        Self {
+            w: Fixed::ONE,
+            x: zero(),
+            y: zero(),
+            z: zero(),
+        }
     }
 
     /// Rotation of `angle` radians about a **unit** `axis`.
     pub fn from_axis_angle(axis: Vec3, angle: Fixed) -> Self {
         let half = Fixed::from_raw(angle.to_raw() / 2);
         let (s, c) = sin_cos(half);
-        Self { w: c, x: axis.x * s, y: axis.y * s, z: axis.z * s }
+        Self {
+            w: c,
+            x: axis.x * s,
+            y: axis.y * s,
+            z: axis.z * s,
+        }
     }
 
     /// Builds a rotation from aerospace ZYX Euler angles (radians):
@@ -53,7 +63,9 @@ impl Rot3 {
             one - dbl(self.x * self.x + self.y * self.y),
         )
         .unwrap_or_else(|_| zero());
-        let sinp = dbl(self.w * self.y - self.z * self.x).to_raw().clamp(-65_536, 65_536);
+        let sinp = dbl(self.w * self.y - self.z * self.x)
+            .to_raw()
+            .clamp(-65_536, 65_536);
         let pitch = asin(Fixed::from_raw(sinp)).unwrap_or_else(|_| zero());
         let yaw = atan2(
             dbl(self.w * self.z + self.x * self.y),
@@ -75,7 +87,12 @@ impl Rot3 {
 
     /// Inverse (conjugate of a unit quaternion).
     pub fn inverse(&self) -> Rot3 {
-        Rot3 { w: self.w, x: -self.x, y: -self.y, z: -self.z }
+        Rot3 {
+            w: self.w,
+            x: -self.x,
+            y: -self.y,
+            z: -self.z,
+        }
     }
 
     /// Rotates a vector: `v + w*t + u x t` with `t = 2 (u x v)`.
@@ -91,7 +108,12 @@ impl Rot3 {
     pub fn renormalize(&self) -> Rot3 {
         let n2 = self.w * self.w + self.x * self.x + self.y * self.y + self.z * self.z;
         let k = Fixed::from_raw((3 * 65_536 - n2.to_raw()) / 2);
-        Rot3 { w: self.w * k, x: self.x * k, y: self.y * k, z: self.z * k }
+        Rot3 {
+            w: self.w * k,
+            x: self.x * k,
+            y: self.y * k,
+            z: self.z * k,
+        }
     }
 
     /// Exponential map: rotation vector (axis * angle, radians) -> rotation.
@@ -105,7 +127,12 @@ impl Rot3 {
         } else {
             div(s, th).unwrap_or_else(|| Fixed::from_raw(32_768))
         };
-        Rot3 { w: c, x: omega.x * k, y: omega.y * k, z: omega.z * k }
+        Rot3 {
+            w: c,
+            x: omega.x * k,
+            y: omega.y * k,
+            z: omega.z * k,
+        }
     }
 
     /// Logarithm map: rotation -> rotation vector (shortest path, angle in `[0, pi]`).
